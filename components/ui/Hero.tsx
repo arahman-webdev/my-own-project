@@ -1,7 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import bgImg from '../../app/images/logo.png'
+import bgImg from '../../app/images/hero.png'
+import profileImg from '../../app/images/profile.png'
 
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 interface Hero1Props {
 
@@ -39,22 +41,21 @@ const Hero = ({
       url: "https://www.shadcnblocks.com",
     },
   },
-  image = {
-    src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg",
-    alt: "Hero section demo image showing interface components",
-  },
+
 }: Hero1Props) => {
 
   const heroBgImg: React.CSSProperties = {
-    backgroundImage: `url(${bgImg})`,
+    backgroundImage: `url(${bgImg.src})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
   };
   return (
     
-    <section className="py-20" style={heroBgImg}>
-      <div className="container">
+    <section className="py-20 relative" style={heroBgImg}>
+        <div className="absolute inset-0 bg-black/40"></div>
+
+      <div className="container mx-auto relative z-10">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
 
@@ -80,10 +81,12 @@ const Hero = ({
               )}
             </div>
           </div>
-          <img
-            src={image.src}
-            alt={image.alt}
-            className="max-h-96 w-full rounded-md object-cover"
+     
+          <Image
+          src={profileImg}
+          width={500}
+          height={300}
+          alt="profile img"
           />
         </div>
       </div>

@@ -138,7 +138,7 @@ const Navbar= ({
 }: Navbar1Props) => {
 
   return (
-    <section className="">
+    <section className="absolute top-0 left-0 z-50 w-full">
         <TopBar />
         <div className="container mx-auto">
         {/* Desktop Menu */}
@@ -155,14 +155,14 @@ const Navbar= ({
             </a>
             <div className="flex items-center">
               <NavigationMenu>
-                <NavigationMenuList>
+                <NavigationMenuList className="bg-transparent text-red-700">
                   {menu.map((item) => renderMenuItem(item))}
                 </NavigationMenuList>
               </NavigationMenu>
             </div>
           </div>
           <div className="flex gap-2">
-            <Button asChild variant="outline" size="sm">
+            <Button asChild variant="outline" size="sm" className="bg-amber-700">
               <a href={auth.login.url}>{auth.login.title}</a>
             </Button>
             <Button asChild size="sm">
